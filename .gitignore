@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large data files (38MB each)
+*.csv
+
+# Environment & secrets
+.env
+*.env.local
+
+# Kubernetes secrets (contains passwords)
+# k8s/configmap.yaml
+
+# No longer a duplicate — spark/ is gone
+# spark-analysis/

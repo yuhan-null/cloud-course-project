@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云计算课设 — 容器化 Web 应用</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        }
+        .card {
+            background: #ffffff10; backdrop-filter: blur(20px);
+            border: 1px solid #ffffff20; border-radius: 16px; padding: 48px;
+            text-align: center; color: #e2e8f0; max-width: 480px;
+        }
+        .card h1 { font-size: 28px; margin-bottom: 24px; color: #f8fafc; }
+        .card .info { font-size: 16px; margin: 12px 0; color: #94a3b8; }
+        .card .highlight {
+            color: #38bdf8; font-weight: 600; font-size: 18px; margin: 12px 0;
+        }
+        .card .footer { margin-top: 32px; font-size: 13px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>☁️ 云计算技术课程设计</h1>
+        <p class="highlight"><!-- 学号: 2023112416 --></p>
+        <p class="highlight"><!-- 姓名: 陈锦涛 --></p>
+        <p class="info">Flask + Redis + Nginx — K8s 容器化部署</p>
+        <p class="info" id="backend-status">正在检查后端状态...</p>
+        <p class="footer">Powered by Huawei Cloud CCE + ELB</p>
+    </div>
+    <script>
+        // 检查后端连通性
+        fetch('/api/ping')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('backend-status').textContent =
+                    '后端状态: ' + JSON.stringify(data);
+            })
+            .catch(() => {
+                document.getElementById('backend-status').textContent = '⚠️ 后端未连接';
+            });
+    </script>
+</body>
+</html>

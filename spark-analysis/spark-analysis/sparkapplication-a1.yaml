@@ -1,0 +1,30 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: pyspark-a1-cleaning
+  namespace: default
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: swr.cn-north-4.myhuaweicloud.com/cloud-course726/pyspark-analysis:v18
+  imagePullSecrets:
+    - default-secret
+  mainApplicationFile: local:///opt/spark/work/data_cleaning.py
+  sparkVersion: "3.4.0"
+  sparkConf:
+    "spark.kubernetes.memoryOverheadFactor": "0.1"
+  restartPolicy:
+    type: Never
+  driver:
+    cores: 1
+    coreRequest: "100m"
+    memory: "512m"
+    memoryOverhead: "256m"
+    serviceAccount: spark
+  executor:
+    cores: 1
+    coreRequest: "100m"
+    instances: 2
+    memory: "512m"
+    memoryOverhead: "256m"
